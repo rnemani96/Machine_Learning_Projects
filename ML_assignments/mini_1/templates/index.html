@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>House Price Predictor</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 950px;
+            max-width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #667eea;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5568d8;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f3f4ff;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .result p {
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .result h2 {
+            color: #667eea;
+            font-size: 28px;
+        }
+
+        @media(max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏠 House Price Predictor</h1>
+
+    <p class="subtitle">
+        Polynomial Regression Model
+    </p>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Bedrooms</label>
+                <input type="number" step="any"
+                       name="bedrooms" required>
+            </div>
+
+            <div>
+                <label>Bathrooms</label>
+                <input type="number" step="any"
+                       name="bathrooms" required>
+            </div>
+
+            <div>
+                <label>Living Area (sqft)</label>
+                <input type="number"
+                       name="sqft_living" required>
+            </div>
+
+            <div>
+                <label>Lot Area (sqft)</label>
+                <input type="number"
+                       name="sqft_lot" required>
+            </div>
+
+            <div>
+                <label>Floors</label>
+                <input type="number" step="any"
+                       name="floors" required>
+            </div>
+
+            <div>
+                <label>Waterfront</label>
+                <input type="number"
+                       name="waterfront"
+                       min="0" max="1" required>
+            </div>
+
+            <div>
+                <label>View</label>
+                <input type="number"
+                       name="view"
+                       min="0" max="4" required>
+            </div>
+
+            <div>
+                <label>Condition</label>
+                <input type="number"
+                       name="condition"
+                       min="1" max="5" required>
+            </div>
+
+            <div>
+                <label>Above Ground Area</label>
+                <input type="number"
+                       name="sqft_above" required>
+            </div>
+
+            <div>
+                <label>Basement Area</label>
+                <input type="number"
+                       name="sqft_basement" required>
+            </div>
+
+            <div>
+                <label>Year Built</label>
+                <input type="number"
+                       name="yr_built" required>
+            </div>
+
+            <div>
+                <label>Year Renovated</label>
+                <input type="number"
+                       name="yr_renovated" required>
+            </div>
+
+        </div>
+
+        <button type="submit">
+            Predict House Price
+        </button>
+
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+
+            <p>Estimated House Price</p>
+
+            <h2>
+                ${{ "{:,.2f}".format(prediction) }}
+            </h2>
+
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
